@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Bakalari.Views.StudentListView"
+             x:CompileBindings="False">
+
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Seznam studentů"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#c9a0ff"
+                   Margin="0,0,0,16"/>
+
+        <!-- Filter bar -->
+        <Border DockPanel.Dock="Top"
+                Background="#1a1130"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,16">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,16,0">
+                    <TextBlock Text="Hledat:" VerticalAlignment="Center" Foreground="#a07cc5"/>
+                    <TextBox Text="{Binding FilterText}" Width="140" Watermark="Jméno / Příjmení"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,16,0">
+                    <TextBlock Text="Předmět:" VerticalAlignment="Center" Foreground="#a07cc5"/>
+                    <TextBox Text="{Binding SubjectFilter}" Width="120" Watermark="napr. Matematika"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,16,0">
+                    <TextBlock Text="Max průměr:" VerticalAlignment="Center" Foreground="#a07cc5"/>
+                    <TextBox Text="{Binding MaxAverageText}" Width="80" Watermark="napr. 2.5"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Filtrovat" Command="{Binding ApplyFilterCommand}"/>
+                    <Button Content="Zrušit" Command="{Binding ClearFilterCommand}"
+                            Background="#2d1b55"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- Table -->
+        <DataGrid ItemsSource="{Binding Students}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CornerRadius="8">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"       Binding="{Binding Id}"           Width="50"/>
+                <DataGridTextColumn Header="Jméno"    Binding="{Binding FirstName}"     Width="*"/>
+                <DataGridTextColumn Header="Příjmení" Binding="{Binding LastName}"      Width="*"/>
+                <DataGridTextColumn Header="Předmět"  Binding="{Binding Subject}"       Width="*"/>
+                <DataGridTextColumn Header="Známky"   Binding="{Binding GradesDisplay}" Width="2*"/>
+                <DataGridTextColumn Header="Průměr"   Binding="{Binding Average}"       Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

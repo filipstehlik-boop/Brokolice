@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Bakalari.ViewModels"
+        x:Class="Bakalari.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:CompileBindings="False"
+        Title="Bakaláři"
+        Width="1000" Height="650"
+        Background="#0f0a1a">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Background="#130d24"
+                BorderBrush="#2a1a45"
+                BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,30,0,0" Spacing="4">
+
+                <!-- Logo / Title -->
+                <TextBlock Text="🎓 Brokolice"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#c9a0ff"
+                           Margin="20,0,0,30"/>
+
+                <Button Content="📋  Seznam studentů"
+                        Command="{Binding ShowStudentsCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        Background="Transparent"
+                        Foreground="#e8d5ff"/>
+
+                <Button Content="➕  Přidat studenta"
+                        Command="{Binding ShowAddStudentCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        Background="Transparent"
+                        Foreground="#e8d5ff"/>
+
+                <Button Content="📝  Přidat známku"
+                        Command="{Binding ShowAddGradeCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        Background="Transparent"
+                        Foreground="#e8d5ff"/>
+
+                <Button Content="🗑️  Odstranit studenta"
+                        Command="{Binding ShowRemoveStudentCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        Background="Transparent"
+                        Foreground="#e8d5ff"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content area -->
+        <Border Grid.Column="1" Background="#0f0a1a" Padding="20">
+            <ContentControl Content="{Binding CurrentView}"/>
+        </Border>
+    </Grid>
+</Window>

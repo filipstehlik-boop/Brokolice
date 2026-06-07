@@ -1,0 +1,38 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:Bakalari.ViewModels"
+                x:Class="Bakalari.Views.AddGradeView"
+                x:DataType="vm:AddGradeViewModel"
+                x:CompileBindings="False">
+
+    <StackPanel MaxWidth="420" Spacing="12">
+        <TextBlock Text="Přidat známku"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#c9a0ff"
+                   Margin="0,0,0,8"/>
+
+        <Border Background="#1a1130" CornerRadius="10" Padding="20">
+            <StackPanel Spacing="12">
+                <TextBlock Text="ID studenta" Foreground="#a07cc5" FontSize="12"/>
+                <TextBox Text="{Binding StudentId}" Watermark="Zadej ID studenta"/>
+                <Button Content="Najít studenta"
+                        Command="{Binding FindStudentCommand}"
+                        HorizontalAlignment="Stretch"/>
+
+                <TextBlock Text="{Binding StudentName}"
+                           FontWeight="Bold"
+                           Foreground="#c9a0ff"/>
+
+                <TextBlock Text="Známka (1-5)" Foreground="#a07cc5" FontSize="12"/>
+                <TextBox Text="{Binding Grade}" Watermark="Zadej známku"/>
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#ff6b9d" FontSize="12"/>
+
+                <Button Content="Přidat známku"
+                        Command="{Binding AddGradeCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

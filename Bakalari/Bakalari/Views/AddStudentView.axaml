@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Bakalari.Views.AddStudentView"
+             x:CompileBindings="False">
+
+    <StackPanel MaxWidth="420" Spacing="12">
+        <TextBlock Text="Přidat studenta"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#c9a0ff"
+                   Margin="0,0,0,8"/>
+
+        <Border Background="#1a1130" CornerRadius="10" Padding="20">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Jméno" Foreground="#a07cc5" FontSize="12"/>
+                <TextBox Text="{Binding FirstName}" Watermark="Zadej jméno"/>
+
+                <TextBlock Text="Příjmení" Foreground="#a07cc5" FontSize="12"/>
+                <TextBox Text="{Binding LastName}" Watermark="Zadej příjmení"/>
+
+                <TextBlock Text="Předmět" Foreground="#a07cc5" FontSize="12"/>
+                <TextBox Text="{Binding Subject}" Watermark="Zadej předmět"/>
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#ff6b9d" FontSize="12"/>
+
+                <Button Content="Přidat studenta"
+                        Command="{Binding AddStudentCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
