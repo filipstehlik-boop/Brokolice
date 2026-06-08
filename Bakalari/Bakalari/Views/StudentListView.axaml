@@ -48,7 +48,7 @@
                 <DataGridTextColumn Header="Příjmení" Binding="{Binding LastName}"      Width="*"/>
                 <DataGridTextColumn Header="Předmět"  Binding="{Binding Subject}"       Width="*"/>
                 <DataGridTextColumn Header="Známky"   Binding="{Binding GradesDisplay}" Width="2*"/>
-                <DataGridTextColumn Header="Průměr"   Binding="{Binding Average}"       Width="80"/>
+                <DataGridTextColumn Header="Průměr"   Binding="{Binding Average}"       Width="160"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>
